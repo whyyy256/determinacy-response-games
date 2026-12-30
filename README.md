@@ -2,6 +2,8 @@
 
 [中文笔记](NOTES.zh.md) · [Proof and scope](Proof.md) · [Lean audit](ResponseGames.lean)
 
+**Simultaneous tests.** A countable neighborhood system leads to an exact closed-set selection criterion. On a single tree, II can uniformly win every finite comparison while the intersection is undetermined. [Proof](Loeb.md) · [Lean](ResponseGames/Approximations.lean)
+
 **Forecast comparisons.** With a fixed projected I strategy at each opening, one extra comparison test can be determined precisely at a countable covering threshold, assuming AD and failure of real uniformization. [Argument](Cover.md) · [Lean](ResponseGames/Threshold.lean)
 
 **Three moves.** Under AD and failure of real uniformization, three real moves are necessary and sufficient for simultaneous projections preserving determinacy of every ordinary game. Both sides also have uniform lifts. Allowing a comparison with the opening can destroy determinacy. [Proof](Three.md) · [Minimum](ResponseGames/Minimum.lean) · [Separation](ResponseGames/Disclosure.lean)

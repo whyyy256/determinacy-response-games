@@ -1,3 +1,4 @@
+import ResponseGames.Approximations
 import ResponseGames.Threshold
 import ResponseGames.Disclosure
 import ResponseGames.Selector
@@ -45,3 +46,8 @@ open ResponseGames
 #print axioms Cover.prefixes
 #print axioms Cover.threshold
 #print axioms Cover.observable
+#print axioms Neighborhood.classification
+#print axioms Neighborhood.prefixes
+#print axioms Neighborhood.cylinder_loeb
+#print axioms Neighborhood.finite_vs_limit
+#print axioms Neighborhood.open_test
