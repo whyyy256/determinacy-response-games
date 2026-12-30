@@ -1,3 +1,4 @@
+import ResponseGames.Swap
 import ResponseGames.Support
 import ResponseGames.Certificate
 import ResponseGames.Approximations
@@ -66,3 +67,5 @@ open ResponseGames
 #print axioms Tickets.no_ordinal_codes
 #print axioms Tickets.conditional
 #print axioms Tickets.supported_protocol
+#print axioms Tickets.fresh_swap
+#print axioms Tickets.from_decisions
