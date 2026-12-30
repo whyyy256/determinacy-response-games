@@ -2,6 +2,8 @@
 
 [中文笔记](NOTES.zh.md) · [Proof and scope](Proof.md) · [Lean audit](ResponseGames.lean)
 
+**Loss of determinacy.** Under AD, in a two-move protocol with real-coded move pairs and simultaneous projections, at most countably many of the tests “II must write this real” remain determined. The output bound also holds pointwise for strategy-following tests. [Proof](Spectrum.md) · [Lean](ResponseGames/Loss.lean)
+
 **Classification.** Under AD, a well-founded alternating tree with real moves and real-labeled leaves admits simultaneous strategy projection for both players for some choice of tree and labels **if and only if real uniformization fails**. When it fails, two moves suffice. [Proof for arbitrary well-founded trees](Forest.md) · [Lean theorem](ResponseGames/Classification.lean)
 
 A question about the two-move construction in D. A. Martin's [*A Purely Inductive Proof of Borel Determinacy*](https://www.math.ucla.edu/~dam/booketc/purely_inductive.pdf), pp. 454–455, motivates these results. They concern the closing **Curiosity**. The Borel determinacy theorem and its inductive proof are unaffected.
@@ -28,6 +30,8 @@ lake env lean ResponseGames.lean
 | [Probe](ResponseGames/Probe.lean) | `pointwise`, `probe_iff_choice`, `no_uniform_projection` |
 | [Protocol](ResponseGames/Protocol.lean) | `obstruction`, `no_small_protocol` |
 | [Guard](ResponseGames/Guard.lean) | `constant_projection`, `guarded_undetermined`, `repair` |
+
+The additional [comparison](ResponseGames/Comparison.lean) and [spectrum](ResponseGames/Spectrum.lean) arguments derive their partial choices directly from AD. They use the [question game](ResponseGames/Perfect.lean) and a [two-stream construction](ResponseGames/Fusion.lean).
 
 The audited theorems use only `propext` and `Quot.sound`. AD is an explicit premise when needed. These are higher-order implications in a fragment of Lean, with a direct mathematical interpretation in ZF. No model of ZF, internal set-theoretic syntax or relative consistency theorem is formalized here. In particular Lean's ambient choice principle cannot be imported to resolve a choice problem internal to ZF + AD.
 

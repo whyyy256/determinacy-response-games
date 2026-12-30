@@ -1,3 +1,4 @@
+import ResponseGames.Loss
 import ResponseGames.Guard
 import ResponseGames.Classification
 open ResponseGames
@@ -16,3 +17,8 @@ open ResponseGames
 #print axioms Tree.no_projection
 #print axioms Tree.two_projection
 #print axioms Tree.classification
+#print axioms set_branches
+#print axioms Protocol.spectrum_small
+#print axioms Protocol.countably_many_scripts
+#print axioms Protocol.many_failures
+#print axioms Protocol.strategy_in_spectrum
