@@ -1,3 +1,4 @@
+import ResponseGames.Threshold
 import ResponseGames.Disclosure
 import ResponseGames.Selector
 import ResponseGames.Sharp
@@ -39,3 +40,8 @@ open ResponseGames
 #print axioms Tree.force_iff
 #print axioms Tree.disclosure
 #print axioms Tree.separation
+#print axioms no_escape
+#print axioms Cover.necessary
+#print axioms Cover.prefixes
+#print axioms Cover.threshold
+#print axioms Cover.observable
