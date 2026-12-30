@@ -2,6 +2,8 @@
 
 [中文笔记](NOTES.zh.md) · [Proof and scope](Proof.md) · [Lean audit](ResponseGames.lean)
 
+**Classification.** Under AD, a well-founded alternating tree with real moves and real-labeled leaves admits simultaneous strategy projection for both players for some choice of tree and labels **if and only if real uniformization fails**. When it fails, two moves suffice. [Proof for arbitrary well-founded trees](Forest.md) · [Lean theorem](ResponseGames/Classification.lean)
+
 A question about the two-move construction in D. A. Martin's [*A Purely Inductive Proof of Borel Determinacy*](https://www.math.ucla.edu/~dam/booketc/purely_inductive.pdf), pp. 454–455, motivates these results. They concern the closing **Curiosity**. The Borel determinacy theorem and its inductive proof are unaffected.
 
 **Main distinction.** I announces an ordinary strategy and II returns a compatible play. Under AD, every fixed rule for II has a range containing all plays of some ordinary II strategy. Can one simultaneously assign such a strategy to every rule? **No.** On one explicit subfamily alone this operation is equivalent over ZF to having a choice function on the nonempty subsets of Baire space.
@@ -29,4 +31,11 @@ lake env lean ResponseGames.lean
 
 The audited theorems use only `propext` and `Quot.sound`. AD is an explicit premise when needed. These are higher-order implications in a fragment of Lean, with a direct mathematical interpretation in ZF. No model of ZF, internal set-theoretic syntax or relative consistency theorem is formalized here. In particular Lean's ambient choice principle cannot be imported to resolve a choice problem internal to ZF + AD.
 
-The mathematical account handles the tree interpretation, real coding and the finite prefix requirements separately. Lean checks the corresponding two-move statements about legal moves, projections and payoffs.
+For the classification, Lean checks arbitrary well-founded full real trees, an explicit countable signature of operations, the cone argument, uniformized recursion and the two-move converse. The characterization takes type-valued excluded middle as a visible hypothesis for making a Boolean test from a predicate. The forward obstruction does not need this extra argument. The translation between restricted, infinite-play coverings and well-founded full trees is given in the mathematical account.
+
+| Component | Source |
+| --- | --- |
+| Real and strategy coding | [Coding](ResponseGames/Coding.lean), [Index](ResponseGames/Index.lean), [Scripts](ResponseGames/Scripts.lean) |
+| Finite terms and cone lemma | [Expressions](ResponseGames/Expressions.lean), [Cone](ResponseGames/Cone.lean) |
+| Tree, strategy guide and recursive strategy | [Tree](ResponseGames/Tree.lean), [Recursion](ResponseGames/Recursion.lean) |
+| Obstruction and converse | [NoProjection](ResponseGames/NoProjection.lean), [Classification](ResponseGames/Classification.lean) |
