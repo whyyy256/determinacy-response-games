@@ -27,7 +27,7 @@ private def searchPair (k : Nat) : Nat → Nat × Nat
     let b := trySecond (n+1) k k
     if pair (n+1) b = k then (n+1,b) else searchPair k n
 
-private theorem pairBounds (a b : Nat) : a ≤ pair a b ∧ b ≤ pair a b := by
+theorem pairBounds (a b : Nat) : a ≤ pair a b ∧ b ≤ pair a b := by
   refine ⟨Nat.le_add_left _ _,?_⟩
   have h : b ≤ a+b := Nat.le_add_left _ _
   have g : ∀ n : Nat, n ≤ n*n := by

@@ -1,3 +1,4 @@
+import ResponseGames.Certificate
 import ResponseGames.Approximations
 import ResponseGames.Threshold
 import ResponseGames.Disclosure
@@ -51,3 +52,9 @@ open ResponseGames
 #print axioms Neighborhood.cylinder_loeb
 #print axioms Neighborhood.finite_vs_limit
 #print axioms Neighborhood.open_test
+#print axioms Term.diagonal
+#print axioms Tree.intrinsic
+#print axioms FiberScale.spec
+#print axioms Tree.eq_instructions
+#print axioms Tree.graph_obstruction
+#print axioms Tree.rejects_iff

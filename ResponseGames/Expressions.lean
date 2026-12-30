@@ -1,4 +1,4 @@
-import ResponseGames.Index
+import ResponseGames.Scripts
 import ResponseGames.Tree
 
 /-!
@@ -101,27 +101,48 @@ theorem contest_red {r d : Real} (h : Red r d) (a : Bool) : Red (contest a r d) 
   | false => exact op_closed 2 h (refl d)
   | true => exact op_closed 3 h (refl d)
 
-theorem upper (u : UniformReal) (f : Nat → Real) : ∃ d, ∀ i, Red (f i) d := by
-  obtain ⟨d,hd⟩ := combine u f
+theorem upper (f : Nat → Real) : ∃ d, ∀ i, Red (f i) d := by
+  let d := fun k => f (unpair k).1 (unpair k).2
   refine ⟨d,fun i => ?_⟩
-  rw [← hd i]
+  have e : column i d = f i := by funext; simp [column,d]
+  rw [← e]
   exact op_closed (i+4) (refl d) (refl d)
 
-theorem upper_pair (u : UniformReal) (x y : Real) : ∃ d, Red x d ∧ Red y d := by
-  obtain ⟨d,h⟩ := upper u (fun i => if i = 0 then x else y)
+theorem upper_pair (x y : Real) : ∃ d, Red x d ∧ Red y d := by
+  obtain ⟨d,h⟩ := upper (fun i => if i = 0 then x else y)
   exact ⟨d,h 0,h 1⟩
 
-theorem diagonal (u : UniformReal) : ∃ jump : Real → Real, ∀ x, ¬ Red (jump x) x := by
-  let R := fun (p : Real × Nat) y => ∃ t, t.number = p.2 ∧ eval p.1 t = y
-  obtain ⟨f,hf⟩ := selectCoded u (prodCode realCode natCode) realCode R
-  refine ⟨fun x n => f (x,n) n + 1,?_⟩
-  rintro x ⟨t,e⟩
-  obtain ⟨s,h,g⟩ := hf (x,t.number) ⟨_,t,rfl,rfl⟩
-  have he : s = t := number_inj h
-  subst s
-  have bad : f (x,t.number) t.number = f (x,t.number) t.number + 1 :=
-    congrFun (g.symm.trans e) t.number
-  exact Nat.ne_of_lt (Nat.lt_succ_self _) bad
+/-- Decode without real uniformization, defaulting to arg on malformed input. -/
+def parse : Nat → Nat → Term
+  | 0,_ => .arg
+  | _+1,0 => .arg
+  | fuel+1,n+1 =>
+    let z := unpair n
+    let uv := unpair z.2
+    .app z.1 (parse fuel uv.1) (parse fuel uv.2)
+
+theorem parse_number (t : Term) (fuel : Nat) (h : t.number ≤ fuel) :
+    parse fuel t.number = t := by
+  induction t generalizing fuel with
+  | arg => cases fuel <;> rfl
+  | app op u v ihu ihv =>
+    cases fuel with
+    | zero => exact (Nat.not_lt_zero _ h).elim
+    | succ fuel =>
+      have l := Nat.le_of_succ_le_succ h
+      have le := Nat.le_trans (pairBounds op (pair u.number v.number)).2 l
+      simp only [number,parse,unpair_pair,
+        ihu fuel (Nat.le_trans (pairBounds _ _).1 le),
+        ihv fuel (Nat.le_trans (pairBounds _ _).2 le)]
+
+def jump (x : Real) : Real := fun n => eval x (parse n n) n + 1
+
+theorem diagonal (x : Real) : ¬ Red (jump x) x := by
+  rintro ⟨t,e⟩
+  have he := congrFun e t.number
+  unfold jump at he
+  rw [parse_number _ _ (Nat.le_refl _)] at he
+  exact Nat.ne_of_lt (Nat.lt_succ_self _) he
 
 def model (jump : Real → Real) (hj : ∀ x, ¬ Red (jump x) x) : Degrees where
   le := Red

@@ -24,13 +24,13 @@ The proof can use ordinary Turing degrees. To make the verification self-contain
 * taking its $i$-th column, for every natural $i$, using the injective pairing $(i,j)\mapsto (i+j)^2+i$,
 * playing a real-coded ordinary strategy for either player against an opponent stream and returning the complete play.
 
-Substitution gives transitivity. Every sequence has a common upper bound by interleaving columns. The terms are explicitly indexed by natural numbers. For each $y$, diagonalization against that list produces $J(y)\npreceq y$. The Lean construction uses U to assemble the needed numerical tables. None of these operations requires choosing from the set of all nonempty subsets of $R$.
+Substitution gives transitivity. Every sequence has a common upper bound by interleaving columns. The terms are explicitly indexed by natural numbers. For each $y$, diagonalization against that list produces $J(y)\npreceq y$. The current Lean construction uses explicit numerical tables and bounded parsing. None of these operations requires choosing from the set of all nonempty subsets of $R$.
 
 Write $d\equiv e$ for mutual reducibility. A cone with base $b$ consists of the $d$ with $b\preceq d$. We use the following version of Martin's cone argument.
 
-**Lemma.** Under AD + U, if $d\mapsto s_d$ is a family of ordinary strategies constant on equivalence classes, then on a cone the strategies agree at every finite position.
+**Lemma.** Under AD, if $d\mapsto s_d$ is a family of ordinary strategies constant on equivalence classes, then on a cone the strategies agree at every finite position.
 
-**Proof.** Any invariant predicate on streams is constant on a cone. Apply AD to the predicate as payoff on the whole play. If a winning strategy has code $r$, play it against any $d$ above $r$. The resulting play is reducible to $d$ by the evaluation operation, and $d$ is recoverable from it by parity extraction. Invariance gives the assertion for either winner. Countably many cones contain a common cone by countable choice for reals and the column operation. Thus an invariant natural-valued function is constant on a cone, since otherwise the complements of all its fibers contain cones. Apply this to each of the countably many finite positions. U suffices for the countable choices. See [Cone.lean](ResponseGames/Cone.lean). ∎
+**Proof.** Any invariant predicate on streams is constant on a cone. Apply AD to the predicate as payoff on the whole play. If a winning strategy has code $r$, play it against any $d$ above $r$. The resulting play is reducible to $d$ by the evaluation operation, and $d$ is recoverable from it by parity extraction. Invariance gives the assertion for either winner. Countably many cones contain a common cone by countable choice for reals and the column operation. Thus an invariant natural-valued function is constant on a cone, since otherwise the complements of all its fibers contain cones. Apply this to each of the countably many finite positions. AD supplies the countable choices directly. See [Cone.lean](ResponseGames/Cone.lean). ∎
 
 For a side $A$, denote its stream on the ordinary play $p$ by $a$ and the other side's by $b$. Consider the target
 
@@ -49,7 +49,7 @@ First compute positive and negative labels by well-founded recursion, independen
 
 $$C'(p)=\neg C(p)\ \lor\ z\preceq b.$$
 
-Start with the always true target. The targets that can arise are specified by a side and a finite stack of real parameters. Positions are finite sequences of reals. All contexts therefore have real codes. Use U **once for a guide** assigning witnesses $(x,z)$ to all positive internal contexts, marking negative ones separately. This avoids any choice over arbitrary sets of strategies. In Lean a separate Boolean table for comparisons also uses U.
+Start with the always true target. The targets that can arise are specified by a side and a finite stack of real parameters. Positions are finite sequences of reals. All contexts therefore have real codes. Use U **once for a guide** assigning witnesses $(x,z)$ to all positive internal contexts, marking negative ones separately. This avoids any choice over arbitrary sets of strategies. The original classification also uses U for a Boolean comparison table. The [intrinsic obstruction](Intrinsic.md) takes Boolean tests as an explicit logical argument and isolates a single relation.
 
 The inductive claims are as follows. Each family of strategies is invariant as a function of $d$.
 
