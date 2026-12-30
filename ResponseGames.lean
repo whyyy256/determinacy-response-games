@@ -1,3 +1,5 @@
+import ResponseGames.Selector
+import ResponseGames.Sharp
 import ResponseGames.Loss
 import ResponseGames.Guard
 import ResponseGames.Classification
@@ -22,3 +24,9 @@ open ResponseGames
 #print axioms Protocol.countably_many_scripts
 #print axioms Protocol.many_failures
 #print axioms Protocol.strategy_in_spectrum
+#print axioms Dispatch.uniform_listed
+#print axioms Dispatch.weak_small
+#print axioms Dispatch.selector_iff_small
+#print axioms Realization.exact_spectrum
+#print axioms Realization.forced_I
+#print axioms Realization.forced_II
