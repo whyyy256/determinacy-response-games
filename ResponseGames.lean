@@ -1,3 +1,4 @@
+import ResponseGames.Support
 import ResponseGames.Certificate
 import ResponseGames.Approximations
 import ResponseGames.Threshold
@@ -58,3 +59,10 @@ open ResponseGames
 #print axioms Tree.eq_instructions
 #print axioms Tree.graph_obstruction
 #print axioms Tree.rejects_iff
+#print axioms Template.select_spec
+#print axioms Tickets.extract
+#print axioms Tickets.projection
+#print axioms Tickets.classification
+#print axioms Tickets.no_ordinal_codes
+#print axioms Tickets.conditional
+#print axioms Tickets.supported_protocol

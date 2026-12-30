@@ -2,6 +2,8 @@
 
 [中文笔记](NOTES.zh.md) · [Proof and scope](Proof.md) · [Lean audit](ResponseGames.lean)
 
+**Unrestricted move sets.** Preserving all script tests at length two is equivalent to a local selection principle, which already permits preservation of all games. [Lean equivalence](ResponseGames/Arbitrary.lean) · [Combinatorial proof](Arbitrary.md) · [Relative independence argument](Models.md). The model argument uses external forcing results and has not been formalized.
+
 **Definability obstruction.** Every projecting tree intrinsically defines a total real relation with no uniformization or scale. With the Martin–Steel scale theorem this excludes even presentations with graph in $(\boldsymbol\Sigma^2_1)^{L(\mathbb R)}$. [Proof and external inputs](Intrinsic.md) · [Lean certificate reduction](ResponseGames/Certificate.lean)
 
 **Simultaneous tests.** A countable neighborhood system leads to an exact closed-set selection criterion. On a single tree, II can uniformly win every finite comparison while the intersection is undetermined. [Proof](Loeb.md) · [Lean](ResponseGames/Approximations.lean)

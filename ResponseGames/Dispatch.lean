@@ -91,10 +91,8 @@ theorem online_dispatch {D : Table} (hd : Sound D) (A : Payoff) (c : Real) :
     exact (hd.valid _ _ hf).1 _ _ _ h
   · rw [ite_eq_right ha,ite_eq_right ha]
 
-theorem dispatch_wins {D : Table} (hd : Sound D) {A : Payoff} {c : Real}
-    (hc : Ready D A c) : Wins A (dispatch dec D A c) := by
-  refine ⟨online_dispatch dec hd _ _,?_⟩
-  intro x
+theorem dispatch_at {D : Table} (hd : Sound D) {A : Payoff} {c x : Real}
+    (hc : A x c ∨ ∃ m, Has D (resume A x c m)) : A x (dispatch dec D A c x) := by
   let P := fun m => Has D (resume A x c m)
   rcases dec.em (∃ m, P m) with h|h
   · let m := Least.pick dec P
@@ -120,7 +118,11 @@ theorem dispatch_wins {D : Table} (hd : Sound D) {A : Payoff} {c : Real}
       funext n
       exact ite_eq_right (fun ⟨j,_,hj⟩ => h ⟨j,hj⟩)
     rw [e]
-    exact (hc x).resolve_right h
+    exact hc.resolve_right h
+
+theorem dispatch_wins {D : Table} (hd : Sound D) {A : Payoff} {c : Real}
+    (hc : Ready D A c) : Wins A (dispatch dec D A c) :=
+  ⟨online_dispatch dec hd _ _,fun x => dispatch_at dec hd (hc x)⟩
 
 variable (lib : Nat → Real)
 
