@@ -1,3 +1,4 @@
+import ResponseGames.Disclosure
 import ResponseGames.Selector
 import ResponseGames.Sharp
 import ResponseGames.Loss
@@ -30,3 +31,11 @@ open ResponseGames
 #print axioms Realization.exact_spectrum
 #print axioms Realization.forced_I
 #print axioms Realization.forced_II
+#print axioms Challenge.membership
+#print axioms Challenge.no_two
+#print axioms Tree.minimum
+#print axioms Tree.two_losses
+#print axioms Tree.round_trip
+#print axioms Tree.force_iff
+#print axioms Tree.disclosure
+#print axioms Tree.separation

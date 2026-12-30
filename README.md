@@ -2,6 +2,8 @@
 
 [中文笔记](NOTES.zh.md) · [Proof and scope](Proof.md) · [Lean audit](ResponseGames.lean)
 
+**Three moves.** Under AD and failure of real uniformization, three real moves are necessary and sufficient for simultaneous projections preserving determinacy of every ordinary game. Both sides also have uniform lifts. Allowing a comparison with the opening can destroy determinacy. [Proof](Three.md) · [Minimum](ResponseGames/Minimum.lean) · [Separation](ResponseGames/Disclosure.lean)
+
 **Exact bound.** Under AD a single operator can select winning online responses for all games admitting a winner with outputs in a fixed set C exactly when C is countable. If real uniformization fails, any nonempty countable C can occur as the exact set of preserved scripts. [Proof](Library.md) · [Selection](ResponseGames/Selector.lean) · [Realization](ResponseGames/Sharp.lean)
 
 **Loss of determinacy.** Under AD, in a two-move protocol with real-coded move pairs and simultaneous projections, at most countably many of the tests “II must write this real” remain determined. The output bound also holds pointwise for strategy-following tests. [Proof](Spectrum.md) · [Lean](ResponseGames/Loss.lean)
